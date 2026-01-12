@@ -207,42 +207,62 @@
     </nav>
     <!-- Navbar End -->
     <!-- Counter Section -->
-    <main>
-        <div class="container" dir="ltr">
-            <div class="row align-items-center">
-                <div class="col-md-7 col-lg-6 col-sm-12" dir="rtl">
-                    <h1 class="text-white">أحدث التقنيات بأفضل الاسعار</h1>
-                    <div class="mt-4">
-                        <p class="text-white">اكتشف مجموعتنا الواسعة من أحدث هواتف ايفون والاجهزة الكهربائيه بعروض حصرية
-                            وخصومات تصل الي 50%</p>
-                        <button class="btn btn-white text-primary" dir="ltr" style="border-radius: 10px;">تسوق
-                            الان</button>
-                    </div>
-                </div>
-                <div class="col-md-5 col-lg-6 col-sm-12">
-                    <img src="./imagesForProject/imageHero.jfif" class="img-fluid mt-3" alt="Hero Image">
+   <main>
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- النص -->
+            <div class="col-lg-6 col-md-7 col-sm-12 text-lg-start text-center" dir="rtl">
+                <h1 class="text-white">أحدث التقنيات بأفضل الأسعار</h1>
+                <div class="mt-4">
+                    <p class="text-white">
+                        اكتشف مجموعتنا الواسعة من أحدث هواتف ايفون والأجهزة الكهربائية بعروض حصرية وخصومات تصل إلى 50%
+                    </p>
+                    <button class="btn btn-white text-primary mt-2" style="border-radius: 10px;">تسوق الآن</button>
                 </div>
             </div>
-            <div class="container w-75 text-center mt-5">
-                <div class="row mt-4">
-                    <div class="col-md-4 col-sm-12 col-lg-4">
-                        <h3 class="text-white counter" data-target="50000">0</h3>
-                        <p class="text-white">عميل سعيد</p>
-                    </div>
 
-                    <div class="col-md-4 col-sm-12 col-lg-4">
-                        <h3 class="text-white counter" data-target="500">0</h3>
-                        <p class="text-white">منتج متميز</p>
-                    </div>
+            <!-- الصورة -->
+            <div class="col-lg-6 col-md-5 col-sm-12 text-center mt-4 mt-md-0">
+                <img src="./imagesForProject/imageHero.jfif" class="img-fluid rounded" alt="Hero Image">
+            </div>
+        </div>
 
-                    <div class="col-md-4 col-sm-12 col-lg-4">
-                        <h3 class="text-white counter" data-target="98">0</h3>
-                        <p class="text-white">نسبة الرضا</p>
-                    </div>
+        <!-- الإحصائيات -->
+        <div class="container w-100 text-center mt-5">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12 mb-4">
+                    <h3 class="text-white counter" data-target="50000">0</h3>
+                    <p class="text-white">عميل سعيد</p>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12 mb-4">
+                    <h3 class="text-white counter" data-target="500">0</h3>
+                    <p class="text-white">منتج متميز</p>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12 mb-4">
+                    <h3 class="text-white counter" data-target="98">0</h3>
+                    <p class="text-white">نسبة الرضا</p>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
+</main>
+
+<style>
+/* تحسين النصوص على الموبايل */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+    button.btn {
+        width: 100%;
+        padding: 10px 0;
+    }
+}
+</style>
+
     <!-- Counter Section End -->
     <div class="container w-75 mt-5 mb-5">
         <div class="text-center">
