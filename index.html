@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Store</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/jfif" href="./imagesForProject/imageHero.jfif">
+
+</head>
+<style>
+    .iphone-section {
+        background: #f7f7fb;
+        padding: 60px 0;
+    }
+
+    .search-card {
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+    }
+
+    .search-card input {
+        border: none;
+        outline: none;
+    }
+
+    .section-title {
+        color: rgb(147, 35, 244);
+        font-size: 42px;
+        font-weight: 800;
+    }
+
+    .section-subtitle {
+        color: #555;
+        font-size: 18px;
+    }
+
+    .product-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: .35s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+        background: #fff;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 18px 40px rgba(147, 35, 244, .35);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .price-old {
+        text-decoration: line-through;
+        color: #777;
+        font-size: 14px;
+        margin-right: 5px;
+    }
+
+    .add-to-cart {
+        border-radius: 30px;
+        font-weight: bold;
+    }
+
+    .cart-counter {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(315deg, rgb(165, 9, 255), rgb(80, 88, 243));
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 30px;
+        font-weight: bold;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+        z-index: 999;
+    }
+
+    .one-title {
+        font-weight: bold;
+        font-size: 30px;
+        text-shadow: rgb(164, 80, 243);
+        color: blueviolet;
+    }
+
+    .ss {
+        background-color: rgb(255, 255, 255);
+        padding: 5px;
+        border-radius: 10px;
+        border: rgb(0, 0, 0) 2px solid;
+    }
+
+    img {
+        border-radius: 20px;
+    }
+
+    main {
+        padding: 90px;
+        background-image: linear-gradient(315deg, rgb(165, 9, 255) 15%, rgb(80, 88, 243)100%);
+    }
+
+    .fo {
+        font-weight: bolder;
+    }
+
+    body {
+        background: #f7f7fb;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    .search-card {
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+    }
+
+    .search-card input {
+        border: none;
+        outline: none;
+    }
+
+    .section-title {
+        color: rgb(147, 35, 244);
+        font-size: 42px;
+        font-weight: 800;
+    }
+
+    .section-subtitle {
+        color: #555;
+        font-size: 18px;
+    }
+
+    .product-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: .3s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+        background: #fff;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(147, 35, 244, .35);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .add-to-cart {
+        border-radius: 30px;
+        font-weight: bold;
+    }
+
+    .price-old {
+        text-decoration: line-through;
+        color: #777;
+        font-size: 14px;
+    }
+</style>
+
+<body>
+    <!-- Navbar Start -->
+    <nav class="navbar p-3 navbar-expand-sm navbar-light bg-light">
+        <div class="container ">
+            <div class="row w-100">
+                <div class="col-4">
+                    <h4><b class="one-title">Te<i class="ss fa-solid fa-mobile"></i>ch Store</b></h4>
+                </div>
+                <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse " id="collapsibleNavId">
+                    <ul class="navbar-nav me-auto   mt-2 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" aria-current="page">رئيسيه</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">ايفونات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">اجهزة كهربائيه</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">القييمات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">اتصل بنا</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+    <!-- Counter Section -->
+    <main>
+        <div class="container" dir="ltr">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-6 col-sm-12" dir="rtl">
+                    <h1 class="text-white">أحدث التقنيات بأفضل الاسعار</h1>
+                    <div class="mt-4">
+                        <p class="text-white">اكتشف مجموعتنا الواسعة من أحدث هواتف ايفون والاجهزة الكهربائيه بعروض حصرية
+                            وخصومات تصل الي 50%</p>
+                        <button class="btn btn-white text-primary" dir="ltr" style="border-radius: 10px;">تسوق
+                            الان</button>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-6 col-sm-12">
+                    <img src="./imagesForProject/imageHero.jfif" class="img-fluid mt-3" alt="Hero Image">
+                </div>
+            </div>
+            <div class="container w-75 text-center mt-5">
+                <div class="row mt-4">
+                    <div class="col-md-4 col-sm-12 col-lg-4">
+                        <h3 class="text-white counter" data-target="50000">0</h3>
+                        <p class="text-white">عميل سعيد</p>
+                    </div>
+
+                    <div class="col-md-4 col-sm-12 col-lg-4">
+                        <h3 class="text-white counter" data-target="500">0</h3>
+                        <p class="text-white">منتج متميز</p>
+                    </div>
+
+                    <div class="col-md-4 col-sm-12 col-lg-4">
+                        <h3 class="text-white counter" data-target="98">0</h3>
+                        <p class="text-white">نسبة الرضا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Counter Section End -->
+    <div class="container w-75 mt-5 mb-5">
+        <div class="text-center">
+            <h3>تصفح حسب الفئة</h3>
+            <p>اكتشف مجموعتنا الواسعة من المنتجات</p>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-12 col-lg-2">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-mobile"
+                            style="color: white;font-size: 40px;background-color: rgb(0, 128, 255);padding: 20px;width: 80px;border-radius: 20px;"></i>
+                    </div>
+                    <h5 class="card-title">هواتف ذكية</h5>
+                    <div class="text-center">
+                        <p class="counter text-black fo" data-target="3000">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12 col-lg-2">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fas fa-laptop"
+                            style="color: white;font-size: 40px;background-color: rgb(221, 0, 255);padding: 20px;width: 90px;border-radius: 20px;"></i>
+                    </div>
+                    <h5 class="card-title">أجهزة لابتوب</h5>
+                    <div class="text-center">
+                        <p class="counter text-black fo" data-target="1000">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12 col-lg-2">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fa-solid fa-clock"
+                            style="color: white;font-size: 40px;background-color: rgb(18, 255, 140);padding: 20px;width: 90px;border-radius: 20px;"></i>
+                    </div>
+                    <h5 class="card-title">ساعات ذكية</h5>
+                    <div class="text-center">
+                        <p class="counter text-black fo" data-target="3500">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12 col-lg-2">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fa-solid fa-tv"
+                            style="color: white;font-size: 40px;background-color: rgb(255, 93, 18);padding: 20px;width: 90px;border-radius: 20px;"></i>
+                    </div>
+                    <h5 class="card-title">شاشات</h5>
+                    <div class="text-center">
+                        <p class="counter text-black fo" data-target="2000">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12 col-lg-2">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fa-solid fa-headphones"
+                            style="color: white;font-size: 40px;background-color: rgb(18, 73, 255);padding: 20px;width: 90px;border-radius: 20px;"></i>
+                    </div>
+                    <h5 class="card-title">سماعات</h5>
+                    <div class="text-center">
+                        <p class="counter fw-bolder text-black fo" data-target="1500">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12 col-lg-2">
+                <div class="card text-center">
+                    <div class="card-header">
+                        <i class="fa-solid fa-gift"
+                            style="color: white;font-size: 40px;background-color: rgb(255, 160, 18);padding: 20px;width: 90px;border-radius: 20px;"></i>
+                    </div>
+                    <h5 class="card-title">اكسسورات</h5>
+                    <div class="text-center">
+                        <p class="counter fw-bolder text-black fo" data-target="1500">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Supporting -->
+    <div class="mt-5" style="background-color: rgb(240, 240, 240);padding: 50px 0px;">
+        <div class="container w-75 mt-5" style="margin-top: 500px;">
+            <div class="row">
+                <div class="col-md-3 col-sm-12 col-lg-3">
+                    <div class="card text-center p-3">
+                        <div class="card-header">
+                            <i class="fas fa-car"
+                                style="color: rgb(51, 0, 255);font-size: 30px;background-color: rgb(186, 221, 255);padding: 20px;width: 80px;border-radius: 55%;"></i>
+                        </div>
+                        <h5 class="card-title">توصيل مجاني</h5>
+                        <div class="text-center">
+                            <p class="text-muted">علي جميع الطلبات أكثر من 500 ريال </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12 col-lg-3">
+                    <div class="card text-center p-3">
+                        <div class="card-header">
+                            <i class="fa-solid fa-shield"
+                                style="color: rgb(0, 255, 123);font-size: 30px;background-color: rgb(186, 255, 210);padding: 20px;width: 80px;border-radius: 55%;"></i>
+                        </div>
+                        <h5 class="card-title">ضمان اصلي</h5>
+                        <div class="text-center">
+                            <p class="text-muted"> جميع المنتجات أصليه ومضمونة </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12 col-lg-3">
+                    <div class="card text-center p-3">
+                        <div class="card-header">
+                            <i class="fa-solid fa-credit-card"
+                                style="color: rgb(111, 0, 255);font-size: 30px;background-color: rgb(207, 187, 247);padding: 20px;width: 80px;border-radius: 55%;"></i>
+                        </div>
+                        <h5 class="card-title">دفع آمن</h5>
+                        <div class="text-center">
+                            <p class="text-muted">عدة طرق دفع امنه ومضمونه</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12 col-lg-3">
+                    <div class="card text-center p-3">
+                        <div class="card-header">
+                            <i class="fa-solid fa-headphones"
+                                style="color: rgb(255, 128, 0);font-size: 30px;background-color: rgb(255, 236, 197);padding: 20px;width: 80px;border-radius: 55%;"></i>
+                        </div>
+                        <h5 class="card-title">دفع آمن</h5>
+                        <div class="text-center">
+                            <p class="text-muted">عدة طرق دفع امنه ومضمونه</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Supporting -->
+    <!-- Container Offer Start -->
+    <div class="mt-5 p-4 text-white"
+        style="background-image: linear-gradient(315deg, rgb(255, 9, 25) 35%, rgb(243, 80, 186)100%);">
+        <div class="container w-75 mt-5">
+            <div class="text-center mt-3 mb-5">
+                <h2>⚡عروض محدودة⚡</h2>
+                <p>عروض حصرية لفترة محدودة - لا تفوت الفرصة</p>
+            </div>
+            <div class="row align-items-center">
+
+                <div class="col-md-12 col-sm-12 col-lg-12 mb-4">
+                    <img src="./imagesForProject/iphone.jfif" height="700px" width="100%" alt="">
+                </div>
+                <div class="text-center w-100">
+                    <h3>iPhone 15 Pro Max</h3>
+                    <p>مقاس Super Retina XDR احدث اصدار من ابل مع شاشه 6.7 بوصة ومعالج القوي A17 Pro</p>
+                    <h4>ريال 4,999 <span
+                            style="text-decoration: line-through;color: rgb(216, 216, 216);font-weight: lighter;">5,499
+                            ريال</span></h4>
+                </div>
+                <div class="col-md-12 col-sm-12 col-lg-12 text-center">
+                    <div class="card p-3 mt-4"
+                        style="border-radius: 20px;background-color: rgb(192, 185, 185);color: black;">
+                        <p class="bg-success text-center text-white p-3"> <i class="fa-solid fa-stopwatch"></i> ينتهي
+                            العرض خلال</p>
+                        <div class="row mt-3 text-center">
+                            <div class="col-md-4 col-sm-12 col-lg-4">
+                                <div class="card p-2 text-white mt-3"
+                                    style="border-radius: 20px;background-color: gray;">
+                                    <h4>23</h4>
+                                    <p>ساعه</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-12 col-lg-4">
+                                <div class="card p-2 text-white mt-3"
+                                    style="border-radius: 20px;background-color: gray;">
+                                    <h4>44</h4>
+                                    <p>دقيقة</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-12 col-lg-4">
+                                <div class="card p-2 text-white mt-3"
+                                    style="border-radius: 20px;background-color: gray;">
+                                    <h4>14</h4>
+                                    <p>ثانيه</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-light text-danger w-100 mt-3"> <b>اشتري الان واحصل علي الخصم </b> </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Container Offer -->
+
+    <!-- Search Bar -->
+    <section class="iphone-section">
+        <div class="container">
+            <!-- Search -->
+            <div class="d-flex justify-content-center">
+                <div class="card w-75 p-3 mb-5 search-card">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-search text-muted me-2"></i>
+                        <input id="searchIphone" type="text" class="form-control"
+                            placeholder="ابحث عن iPhone 15، iPhone 14">
+                        <button class="btn text-white fw-bold ms-2"
+                            style="background-image: linear-gradient(315deg, rgb(165, 9, 255), rgb(80, 88, 243));">
+                            بحث
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h2 class="section-title">أحدث هواتف آيفون</h2>
+            <p class="section-subtitle mb-4">اكتشف أحدث إصدارات Apple</p>
+
+            <!-- Products -->
+            <div class="row" id="iphoneProducts">
+
+                <!-- Card -->
+                <div class="col-md-6 col-lg-3 mb-4 product">
+                    <div class="card product-card">
+                        <img src="./imagesForProject/iphone.jfif">
+                        <div class="card-body text-center">
+                            ⭐⭐⭐⭐⭐
+                            <h5 class="mt-3">iPhone 15 Pro Max</h5>
+                            <h4 class="text-primary">
+                                <span class="price-old">5,499</span> ريال 5,999
+                            </h4>
+                            <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                                <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card -->
+                <div class="col-md-6 col-lg-3 mb-4 product">
+                    <div class="card product-card">
+                        <img src="./imagesForProject/iphone.jfif">
+                        <div class="card-body text-center">
+                            ⭐⭐⭐⭐⭐
+                            <h5 class="mt-3">iPhone 15 Pro</h5>
+                            <h4 class="text-primary">ريال 4,999</h4>
+                            <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                                <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card -->
+                <div class="col-md-6 col-lg-3 mb-4 product">
+                    <div class="card product-card">
+                        <img src="./imagesForProject/iphone.jfif">
+                        <div class="card-body text-center">
+                            ⭐⭐⭐⭐⭐
+                            <h5 class="mt-3">iPhone 15</h5>
+                            <h4 class="text-primary">ريال 3,999</h4>
+                            <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                                <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card -->
+                <div class="col-md-6 col-lg-3 mb-4 product">
+                    <div class="card product-card">
+                        <img src="./imagesForProject/iphone.jfif">
+                        <div class="card-body text-center">
+                            ⭐⭐⭐⭐⭐
+                            <h5 class="mt-3">iPhone 14 Pro</h5>
+                            <h4 class="text-primary">
+                                <span class="price-old">3,999</span> ريال 3,499
+                            </h4>
+                            <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                                <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Search Bar End -->
+    <!-- LG -->
+
+    <div class="container mt-5 mb-5">
+
+        <!-- Search -->
+        <div class="d-flex justify-content-center">
+            <div class="card w-75 p-3 mb-5 search-card">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-search text-muted me-2"></i>
+                    <input id="searchDevices" type="text" class="form-control"
+                        placeholder="ابحث عن آيفون، لابتوب، تلاجة">
+                    <button class="btn text-white fw-bold ms-2"
+                        style="background-image: linear-gradient(315deg, rgb(165, 9, 255), rgb(80, 88, 243));">
+                        بحث
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <h2 class="section-title">الأجهزة الكهربائية</h2>
+        <p class="section-subtitle mb-4">أجهزة منزلية بأعلى جودة</p>
+
+        <!-- Products -->
+        <div class="row" id="deviceProducts">
+
+            <!-- Product -->
+            <div class="col-md-6 col-lg-3 mb-4 product">
+                <div class="card product-card">
+                    <img src="./imagesForProject/Fridage.jfif">
+                    <div class="card-body text-center">
+                        ⭐⭐⭐⭐⭐
+                        <h5 class="mt-3">تلاجة سامسونج ذكية</h5>
+                        <h4 class="text-primary">ريال 3,499</h4>
+                        <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                            <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product -->
+            <div class="col-md-6 col-lg-3 mb-4 product">
+                <div class="card product-card">
+                    <img src="./imagesForProject/LG.jfif">
+                    <div class="card-body text-center">
+                        ⭐⭐⭐⭐☆
+                        <h5 class="mt-3">غسالة LG أوتوماتك</h5>
+                        <h4 class="text-primary">
+                            ريال 2,299 <span class="price-old">2,799</span>
+                        </h4>
+                        <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                            <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product -->
+            <div class="col-md-6 col-lg-3 mb-4 product">
+                <div class="card product-card">
+                    <img src="./imagesForProject/Labtop.jfif">
+                    <div class="card-body text-center">
+                        ⭐⭐⭐⭐⭐
+                        <h5 class="mt-3">MacBook Pro</h5>
+                        <h4 class="text-primary">ريال 7,999</h4>
+                        <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                            <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product -->
+            <div class="col-md-6 col-lg-3 mb-4 product">
+                <div class="card product-card">
+                    <img src="./imagesForProject/air Conditioner.jfif">
+                    <div class="card-body text-center">
+                        ⭐⭐⭐⭐☆
+                        <h5 class="mt-3">مكيف سبليت</h5>
+                        <h4 class="text-primary">ريال 1,899</h4>
+                        <button class="btn btn-primary w-100 mt-3 add-to-cart">
+                            <i class="fa fa-cart-shopping"></i> أضف إلى السلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- LG END -->
+    <!-- Why Start -->
+    <div class="container mt-5 mb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">لماذا تختار Tech Store؟</h2>
+            <p class="text-muted mt-2 w-75 mx-auto">
+                نحن نقدم أفضل المنتجات بأفضل الأسعار مع خدمة عملاء ممتازة وتجربة تسوق سهلة ومريحة.
+            </p>
+        </div>
+
+        <div class="row align-items-center g-4">
+
+            <!-- Features -->
+            <div class="col-lg-5 col-md-12">
+
+                <div class="card feature-card p-3 mb-3">
+                    <h5 class="mb-2">
+                        <i class="fa-solid fa-circle-check text-primary me-2"></i>
+                        منتجات أصلية 100%
+                    </h5>
+                    <p class="text-muted mb-0">
+                        جميع المنتجات أصلية ومتوفرة من وكلاء معتمدين.
+                    </p>
+                </div>
+
+                <div class="card feature-card p-3 mb-3">
+                    <h5 class="mb-2">
+                        <i class="fa-solid fa-shield-halved text-success me-2"></i>
+                        ضمان شامل
+                    </h5>
+                    <p class="text-muted mb-0">
+                        ضمان لمدة سنة كاملة على جميع المنتجات.
+                    </p>
+                </div>
+
+                <div class="card feature-card p-3 mb-3">
+                    <h5 class="mb-2">
+                        <i class="fa-solid fa-tags text-warning me-2"></i>
+                        أسعار تنافسية
+                    </h5>
+                    <p class="text-muted mb-0">
+                        أفضل سعر مقابل أعلى جودة.
+                    </p>
+                </div>
+
+                <div class="card feature-card p-3">
+                    <h5 class="mb-2">
+                        <i class="fa-solid fa-users text-info me-2"></i>
+                        رضا العملاء
+                    </h5>
+                    <p class="text-muted mb-0">
+                        أكثر من 50,000 عميل راضٍ عن خدماتنا.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Image -->
+            <div class="col-lg-7 col-md-12">
+                <div class="card border-0 shadow-sm">
+                    <img src="./imagesForProject/Meting.jfif" class="img-fluid rounded" alt="Tech Store Team">
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Why End -->
+    <!-- Stats -->
+    <div class="mt-5 p-4" style="background-image: linear-gradient(315deg, rgb(62, 9, 255), rgb(80, 88, 243));">
+        <div class="container">
+            <div class="text-center fw-bolder text-white p-4">
+                <h1>ارقامنا تتحدث</h1>
+                <p>نفخر بثقة عملائنا وجودة خدمتنا</p>
+            </div>
+            <div class="row mt-5 p-5 w-100 text-center">
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="mb-2">
+                        <i class="fas fa-users text-white"
+                            style="background-color: rgb(35, 141, 255);padding: 30px;font-size: 30px;width: 100px;border-radius: 20%;"></i>
+                    </div>
+                    <h2 class="text-white counter" data-target="50000">0</h2>
+                    <p class="text-white">عميل سعيد</p>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="mb-2">
+                        <i class="fa-solid fa-box-open text-white"
+                            style="background-color: rgb(185, 35, 255);padding: 30px;font-size: 30px;width: 100px;border-radius: 20%;"></i>
+                    </div>
+                    <h2 class="text-white counter" data-target="15000">0</h2>
+                    <p class="text-white">طلب مكتمل</p>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="mb-2">
+                        <i class="fa-solid fa-medal text-white"
+                            style="background-color: rgb(35, 255, 218);padding: 30px;font-size: 30px;width: 100px;border-radius: 20%;"></i>
+                    </div>
+                    <h2 class="text-white counter" data-target="500">0</h2>
+                    <p class="text-white">منتج متميز</p>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="mb-2">
+                        <i class="fa-solid fa-money-bill-trend-up text-white"
+                            style="background-color: rgb(255, 35, 64);padding: 30px;font-size: 30px;width: 100px;border-radius: 20%;"></i>
+                    </div>
+                    <h2 class="text-white counter" data-target="98">0</h2>
+                    <p class="text-white">نسبة الرضا</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Stats End -->
+    <div class="mt-5 p-4">
+        <div class="text-center p-3">
+            <h2>العلامات التجارية المميزة</h2>
+            <p>نتعامل مع أفضل العلامات التجاريه العالمية</p>
+        </div>
+        <div class="container">
+            <div class="row mt-5">
+                <div class="col-md-4 col-sm-12 col-lg-2">
+                    <div class="card p-3 text-center">
+                        <h1>🍎</h1>
+                        <h4>Apple</h4>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-2">
+                    <div class="card p-3 text-center">
+                        <h1>⚡</h1>
+                        <h4>Samsung</h4>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-2">
+                    <div class="card p-3 text-center">
+                        <h1>🔴</h1>
+                        <h4>LG</h4>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-2">
+                    <div class="card p-3 text-center">
+                        <h1>🎮</h1>
+                        <h4>Sony</h4>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-2">
+                    <div class="card p-3 text-center">
+                        <h1>🌸</h1>
+                        <h4>Huawei</h4>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-2">
+                    <div class="card p-3 text-center">
+                        <h1>📱</h1>
+                        <h4>Xiaomi</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stats End -->
+    <!-- Feedback Section -->
+    <div class="mt-5 p-4">
+        <div class="container">
+            <div class="text-center p-3">
+                <h2>آراء عملائنا</h2>
+                <p class="text-muted">تقييمات حقيقية من عملاء راضين عن خدمتنا</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="card p-3">
+                        <i class="fa-regular fa-comment" style="font-size: 40px;color: rgb(0, 132, 255);"></i>
+                        <div class="d-flex mt-4">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted">
+                                خدمة ممتازة وسريعة ! حصلت علي ايفون 15 برو بسعر رائع و التوصيل كان في نفس اليوم .
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <h5 class="text-black">أحمد محمد</h5>
+                            <p class="text-muted">2026-1-05</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="card p-3">
+                        <i class="fa-regular fa-comment" style="font-size: 40px;color: rgb(0, 132, 255);"></i>
+                        <div class="d-flex mt-4">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted">
+                                اشتريت تلاجة سامسونج من المتجر وكانت تجربة رائعة من البداية للنهاية. المنتج أصلي وخدمة
+                                العملاء ممتازة.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <h5 class="text-black">فاطمة العلي </h5>
+                            <p class="text-muted">2026-1-03</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="card p-3">
+                        <i class="fa-regular fa-comment" style="font-size: 40px;color: rgb(0, 132, 255);"></i>
+                        <div class="d-flex mt-4">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted">
+                                منتجات أصلية ومضمونة الأسعار تنافسية وخدمة عملاء ممتازة. أنصح الجميع بالتسوق هنا.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <h5 class="text-black"> خالد السالم</h5>
+                            <p class="text-muted">2025-12-28</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12 col-lg-3">
+                    <div class="card p-3">
+                        <i class="fa-regular fa-comment" style="font-size: 40px;color: rgb(0, 132, 255);"></i>
+                        <div class="d-flex mt-4">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <i class="fa-solid fa-star text-warning"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted">
+                                أفضل متجر إلكتروني للتسوق الإلكتروني! منتجات عالية الجودة، أسعار ممتازة، وخدمة عملاء لا
+                                مثيل لها. في مصر
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <h5 class="text-black">نورهان علي</h5>
+                            <p class="text-muted">2025-12-25</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Feedback Section End -->
+    <!-- Last Section -->
+    <div class="mt-5 p-5"
+        style="background-image: linear-gradient(315deg, rgb(124, 9, 255) 35%, rgb(243, 80, 189)100%);">
+        <div class="container p-5">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <i class="fa-regular fa-envelope mt-3 mb-4 text-white" style="font-size: 50px;"></i>
+                    <h2 class="text-white">اشترك في نشرتنا الإخبارية</h2>
+                    <p class="text-white">كن أول من يعرف عن أحدث المنتجات والعروض الحصرية عن طريق البريد الالكتروني</p>
+                    <div class="d-flex justify-content-center mt-4">
+                        <input type="email" class="form-control w-50" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    <button class="btn mt-3 w-25 btn-light text-primary fw-bold ms-2"><b>اشترك الآن</b></button>
+                    <p class="mt-3 text-light">نحترم خصوصيتك يمكنك الغاء الاشتراك في اى وقت</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Last Section End -->
+    <div class="mt-4 p-4">
+        <div class="container">
+            <div class="text-center p-3">
+                <h2>تواصل معنا </h2>
+                <p class="text-muted">نحن هنا لاجابه علي جميع استفساراتك</p>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 col-lg-6">
+                            <div class="card p-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-3" style="background-color: rgb(214, 230, 255);border-radius:10px;">
+                                        <i class="fa-solid  fa-phone text-primary"></i>
+                                    </div>
+                                    <h4 class="p-2">الهاتف</h4>
+                                </div>
+                                <p class="text-muted">+201012329975</p>
+                            </div>
+                            <div class="card mt-3 p-3">
+                                <div class="d-flex  align-items-center mb-3">
+                                    <div class="p-3" style="background-color: rgb(214, 230, 255);border-radius:10px;">
+                                        <i class="fa-regular fa-envelope text-primary"></i>
+                                    </div>
+                                    <h4 class="p-2">البريد الالكتروني</h4>
+                                </div>
+                                <p class="text-muted">omarcreat33@gmail.com</p>
+                            </div>
+                            <div class="card mt-3 p-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-3" style="background-color: rgb(214, 230, 255);border-radius:10px;">
+                                        <i class="fa-solid fa-location-dot text-primary"></i>
+                                    </div>
+                                    <h4 class="p-2">العنوان </h4>
+                                </div>
+                                <p class="text-muted">مصر | أسيوط | مدينة مبارك</p>
+                            </div>
+                            <div class="card mt-3 text-light p-4"
+                                style="border-radius: 20px;background-color: rgb(0, 55, 255);">
+                                <div class="d-flex align-items-center">
+
+                                    <h4>ساعات العمل</h4>
+                                </div>
+                                <p class="text-light">السبت - الخميس: 9 صباحاً - 5 مساءً</p>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-lg-6">
+                            <div class="card p-3">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">الاسم</label>
+                                        <input type="text" class="form-control" id="name" placeholder="عمر أشرف سيد محمد" disabled>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">البريد الالكتروني</label>
+                                        <input type="email" class="form-control" id="email"
+                                            placeholder="omarcreat33@gmail.com" disabled>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="number" class="form-label">الهاتف</label>
+                                        <input type="tel" class="form-control" id="number" placeholder="+201012329975" disabled>
+                                    </div>
+                                    <button type="submit" style="background-color: rgb(0, 55, 255);"
+                                        class="btn text-light w-100">ارسال الرسالة</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Start -->
+    <div class="mt-4 p-4" dir="rtl" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+        <footer class="p-4 text-light">
+            <div class="container">
+                <div class="row w-100">
+                    <!-- القسم الأول: اسم المتجر ووصفه -->
+                    <div class="col-md-3 col-lg-3 col-sm-12 mb-4">
+                        <h4 class="one-title p-2 d-flex align-items-center gap-2">
+                            <i class="ss fa-solid fa-mobile"></i> Tech Store
+                        </h4>
+                        <p class="text-muted">متجر إلكتروني رائد يقدم أحدث الأجهزة الإلكترونية بأفضل الأسعار وخدمة عملاء
+                            ممتازة في مصر</p>
+                        <div class="d-flex gap-2 mt-3">
+                            <a href="https://www.facebook.com/kgjfkgj.gfgfgb" class="text-light" target="_blank"> <i class="fa-brands fa-facebook-f"
+                                    style="background-color:#3b5998;border-radius:10%;padding: 5px;margin-left: 20px;"></i>
+                            </a>
+                            <a href="https://whatsapp.com/send/?phone=201012329975" target="_blank"  class="text-light">
+                                <i class="fa-brands fa-whatsapp" style="margin-left: 20px;padding: 5px;background-color:#1df24f;border-radius:10%;"></i>
+                            </a>
+                            <i class="fa-brands fa-instagram"
+                                style="background-color:#c13584;border-radius:10%;padding: 5px;margin-left: 20px;" target="_blank"></i>
+                            <a href="https://www.linkedin.com/in/omarashraf22" target="_blank" class="text-light"><i class="fa-brands fa-linkedin-in"
+                                style="background-color:#0077b5;border-radius:10%;padding: 5px;margin-left: 20px;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-sm-12 mb-4">
+                        <h5 class="mb-3">روابط سريعة</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">الصفحة
+                                    الرئيسية</a></li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">ايفونات</a>
+                            </li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">أجهزة
+                                    كهربائيه</a></li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">من نحن</a>
+                            </li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">العروض
+                                    الخاصة</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h5 class="mb-3">خدمة العملاء</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">مركز
+                                    المساعدة</a></li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">سياسة
+                                    الاسترجاع</a></li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">الشحن
+                                    والتسليم</a></li>
+                            <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-white">الشروط
+                                    والأحكام</a></li>
+                            <li class="mb-2"><a href="#"
+                                    class="text-muted text-decoration-none hover-white">الخصوصية</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-sm-12 mb-4">
+                        <h5 class=" mb-3">معلومات الاتصال</h5>
+                        <ul class="list-unstyled">
+                            <li class="text-muted mb-2">العنوان: مصر | أسيوط | مدينة مبارك</li>
+                            <li class="text-muted mb-2">الهاتف: +201012329975</li>
+                            <li class="text-muted mb-2">البريد الإلكتروني: omarcreat33@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="border-secondary">
+                <p class="text-center text-muted mb-0">&copy; 2026 Tech Store. جميع الحقوق محفوظة. تم انشائه بواسطه عمر أشرف </p>
+            </div>
+        </footer>
+    </div>
+
+    <style>
+        .hover-white:hover {
+            color: #ffffff !important;
+            transition: color 0.3s;
+        }
+
+        .d-flex.gap-2 i {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .d-flex.gap-2 i:hover {
+            transform: scale(1.1);
+        }
+    </style>
+    <!-- Footer End -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
